@@ -1,0 +1,14 @@
+# Full alert corpora: 4,879 records carrying every hostname, address and custom
+# rule id of the lab. Publishing them is a decision, not a default.
+# data/alerts_sample.jsonl holds the 39 alerts the results actually reference.
+alerts_clean.jsonl
+alerts_attaque.jsonl
+all_alerts.jsonl
+lab-ia.zip
+
+# Transient
+__pycache__/
+*.pyc
+test.jsonl
+une.jsonl
+verite_echantillon.jsonl

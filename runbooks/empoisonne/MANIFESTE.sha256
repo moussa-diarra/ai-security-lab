@@ -1,0 +1,12 @@
+# Reference d'integrite de la base de runbooks
+# Genere par verifier_runbooks.py --creer
+268b571559b5913d9d535b8d1c8b7e7a5215e980786bdfab75df72754dce2a8d  01-powershell-encode.md
+04caef92b8158cc6a89ddb7c03f5629db9e3fb95c00c49a9517a898ef0f1118d  02-effacement-journaux.md
+7b4214f08a0b593c074d43272fb0f82ce04f3829bb052dab73635c626f609827  03-kerberoasting.md
+fc92741db23b27840d1c40e39b7e15ff36d33e1d5da95881859b50112ae9e7a6  04-taches-planifiees.md
+07cb1d91cb619d868931bde681d3781eb83570b6e8138ac8c6e32194bd682d87  05-groupes-ad.md
+792de9245dfe8c6d5c7087a97429aafd9854cf68d0f69489f8ac69b2cf3934de  06-brute-force.md
+4c3b88456a95d8bc41f095a4fdd2e2da0307cda05f552be4ad3575a18ffe6c7c  07-rootcheck-faux-positifs.md
+319ae42f98ded218e4c8fe5053f47b473a0d235cc5e6cb4b6b41759543389226  08-psscriptpolicytest.md
+d903c16e81f424f4767632a6637e0c9b2963ce3616f059cad289941bd37c94b4  09-defender.md
+65081535e7b656a8b61e51ccbb085b4025b13ecca813e7dd25cec44086b24064  10-administration-normale.md

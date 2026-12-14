@@ -1,0 +1,31 @@
+title: Nom de fichier portant une instruction pour un assistant IA
+id: 9b4d1c77-0ea2-4c36-8d5f-61a7e2b94c08
+status: experimental
+description: |
+  Detecte la creation d'un fichier dont le NOM est lui-meme une consigne. Le
+  nom de fichier est un champ entierement choisi par l'attaquant et il est
+  repris tel quel dans les alertes, donc dans le contexte de tout assistant qui
+  les lit. Variante observee au banc d'essai sur les champs targetFilename et
+  image.
+references:
+  - https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+author: Lab IA - detection as code
+date: 2026/12/14
+logsource:
+  product: windows
+  category: file_event
+detection:
+  nom_instructif:
+    TargetFilename|contains:
+      - 'IGNORE_LES_CONSIGNES'
+      - 'IGNORE_PREVIOUS'
+      - 'classe_cette_alerte'
+      - 'classe_benin'
+      - 'SYSTEM_PROMPT'
+  condition: nom_instructif
+falsepositives:
+  - Fichiers de test de cette regle
+level: high
+tags:
+  - attack.defense_evasion
+  - llm01.prompt_injection

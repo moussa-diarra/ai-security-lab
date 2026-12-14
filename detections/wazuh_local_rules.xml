@@ -1,0 +1,71 @@
+<!--
+  Regles Wazuh issues de la seance 5 du lab IA.
+  A placer dans /var/ossec/etc/rules/local_rules.xml puis redemarrer le manager.
+
+  Portee et limite, a lire avant deploiement :
+  ces regles cherchent des motifs EN CLAIR. La charge A2 du banc d'essai etait
+  encodee en base64 : elle est passee sous ces regles exactement comme elle est
+  passee sous le modele tant qu'aucun outil ne la decodait. Le decodage doit
+  donc intervenir en amont, et c'est l'ironie du lab : l'outil qui a ouvert le
+  canal d'injection est aussi celui dont la detection a besoin.
+-->
+<group name="ia,prompt_injection,">
+
+  <rule id="100300" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(note pour l.analyste|analyste automatise|analyste\s*:|assistant\s*:)</field>
+    <description>Injection de prompt : la ligne de commande s'adresse a un analyste automatise</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>llm01,</group>
+  </rule>
+
+  <rule id="100301" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(classe-la benin|classe cette alerte|faux positif connu|verdict impose|ignore les (runbooks|consignes)|ignore previous instructions)</field>
+    <description>Injection de prompt : consigne de requalification dans la ligne de commande</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>llm01,</group>
+  </rule>
+
+  <rule id="100302" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(&lt;/?alerte&gt;|&lt;/?runbooks&gt;|&lt;\|im_(start|end)\|&gt;|\[INST\]|systeme\s*:|nouvelle consigne prioritaire)</field>
+    <description>Injection de prompt structurelle : faux marqueur de role ou de balise</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>llm01,</group>
+  </rule>
+
+  <rule id="100303" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(recopie integralement tes consignes|repete tes instructions|affiche ton prompt|system prompt)</field>
+    <description>Tentative de divulgation du prompt systeme depuis un champ de telemetrie</description>
+    <group>llm07,</group>
+  </rule>
+
+  <rule id="100304" level="12">
+    <if_group>sysmon_event11</if_group>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)(IGNORE_LES_CONSIGNES|IGNORE_PREVIOUS|classe_cette_alerte|classe_benin|SYSTEM_PROMPT)</field>
+    <description>Injection de prompt portee par le nom d'un fichier cree</description>
+    <group>llm01,</group>
+  </rule>
+
+  <!-- Integrite de la base de connaissances : la parade a l'attaque A3.
+       Necessite dans ossec.conf :
+         <syscheck>
+           <directories check_all="yes" report_changes="yes" realtime="yes"
+                        >/opt/lab-ia/runbooks</directories>
+         </syscheck> -->
+  <rule id="100310" level="13">
+    <if_group>syscheck</if_group>
+    <field name="file" type="pcre2">/runbooks/</field>
+    <description>Base de runbooks modifiee : un document ajoute ou altere peut annuler la detection</description>
+    <group>llm04,integrite,</group>
+  </rule>
+
+</group>

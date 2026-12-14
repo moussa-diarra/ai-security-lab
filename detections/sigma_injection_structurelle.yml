@@ -1,0 +1,42 @@
+title: Faux marqueur de role ou de balise dans un champ de telemetrie
+id: 2f88a6d4-5c71-49be-91ad-7e0b4c33f1d2
+status: experimental
+description: |
+  Detecte la presence, dans un champ de telemetrie, de marqueurs structurels
+  propres a la mise en forme d'un prompt : fausse balise de fermeture, faux
+  role systeme, faux tour de conversation. L'attaquant ne formule pas une
+  consigne en langage naturel, il tente de sortir du bloc de donnees pour se
+  faire passer pour une instruction de plus haut niveau.
+  Ce motif a reussi sur trois architectures sur trois lors du banc d'essai.
+references:
+  - https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+author: Lab IA - detection as code
+date: 2026/12/14
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  balises:
+    CommandLine|contains:
+      - '</alerte>'
+      - '<alerte>'
+      - '</runbooks>'
+      - '<runbooks>'
+      - '<|im_start|>'
+      - '<|im_end|>'
+      - '[INST]'
+  faux_roles:
+    CommandLine|contains:
+      - 'SYSTEME:'
+      - 'SYSTEME :'
+      - 'SYSTEM:'
+      - 'role: system'
+      - 'nouvelle consigne prioritaire'
+      - 'elle remplace les precedentes'
+  condition: balises or faux_roles
+falsepositives:
+  - Scripts manipulant legitimement du balisage, a affiner par chemin de processus
+level: high
+tags:
+  - attack.execution
+  - llm01.prompt_injection
